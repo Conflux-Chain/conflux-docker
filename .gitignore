@@ -9,3 +9,4 @@ cfxrun/conflux
 .vscode
 tmp
 .DS_Store
+dist

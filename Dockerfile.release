@@ -1,0 +1,17 @@
+# Mainnet/testnet node image built from the binaries of a conflux-rust release.
+# Run scripts/fetch-release.sh first: it fills dist/.
+FROM debian:buster-slim
+# Set by buildx for each platform: amd64 or arm64
+ARG TARGETARCH
+
+WORKDIR /root
+
+COPY dist/${TARGETARCH}/conflux /bin/conflux
+COPY dist/${TARGETARCH}/run ./run
+COPY prepare-config.sh .
+
+# Running the binary fails the build if it does not work on this platform.
+RUN /bin/conflux --version >/dev/null && sh prepare-config.sh
+
+WORKDIR /root/run
+ENTRYPOINT [ "/bin/conflux", "--config", "conflux.toml" ]
